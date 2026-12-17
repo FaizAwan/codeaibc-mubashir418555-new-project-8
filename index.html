@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mobi Animation Studio</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <header class="top-bar">
+        <h1>Mobi Animation Studio</h1>
+        <button id="save-project" class="btn">Save Project</button>
+        <button id="load-project" class="btn">Load Project</button>
+        <button id="green-flag" class="btn flag">▶️</button>
+        <button id="stop-flag" class="btn flag">⏹️</button>
+    </header>
+
+    <main class="layout">
+        <!-- Sprite Library -->
+        <section class="sidebar left">
+            <h2>Sprites</h2>
+            <div id="sprite-list" class="sprite-list">
+                <!-- sprites will be injected here -->
+            </div>
+            <input type="file" id="upload-sprite" accept="image/*">
+        </section>
+
+        <!-- Block Coding Area -->
+        <section class="center">
+            <h2>Blocks</h2>
+            <div id="block-palette" class="block-palette">
+                <div class="block motion">move <input type="number" value="10" class="param"> steps</div>
+                <div class="block motion">turn <input type="number" value="15" class="param">°</div>
+                <div class="block motion">go to x: <input type="number" value="0" class="param"> y: <input type="number" value="0" class="param"></div>
+                <div class="block control">wait <input type="number" value="1" class="param"> sec</div>
+                <div class="block control">repeat <input type="number" value="2" class="param"> times</div>
+            </div>
+            <h2>Scripts</h2>
+            <div id="script-area" class="script-area" data-sprite-id=""></div>
+        </section>
+
+        <!-- Stage Preview -->
+        <section class="sidebar right">
+            <h2>Stage</h2>
+            <div id="stage" class="stage">
+                <img id="stage-bg" src="./assets/backgrounds/default.jpg" alt="Stage background">
+                <div id="stage-sprites" class="stage-sprites"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Created by Muhammad Mubashir Ameen Sanjrani Baloch
+    </footer>
+
+    <script src="./js/app.js"></script>
+</body>
+</html>

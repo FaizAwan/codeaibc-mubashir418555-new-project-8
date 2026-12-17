@@ -1,0 +1,109 @@
+:root {
+    --color-primary: #0d6efd;
+    --color-top: #1e90ff;
+    --color-bg: #f5f7fa;
+    --color-panel: #ffffff;
+    --color-block-motion: #ffab00;
+    --color-block-control: #00c853;
+    --radius: 6px;
+    --shadow: 0 2px 6px rgba(0,0,0,0.1);
+    --font-main: 'Roboto', sans-serif;
+    --font-heading: 'Montserrat', sans-serif;
+}
+
+html, body {
+    margin:0;
+    padding:0;
+    font-family: var(--font-main);
+    background: var(--color-bg);
+    overflow-x: clip;
+    min-height: 100vh;
+    display:flex;
+    flex-direction:column;
+}
+h1, h2 {
+    margin:0;
+    font-family: var(--font-heading);
+}
+.top-bar {
+    background: var(--color-top);
+    color:#fff;
+    padding:0.5rem 1rem;
+    display:flex;
+    align-items:center;
+    gap:1rem;
+}
+.btn {
+    background:#fff;
+    border:none;
+    border-radius:var(--radius);
+    padding:0.4rem 0.8rem;
+    cursor:pointer;
+    font-weight:600;
+}
+.btn.flag {background:#4caf50; color:#fff;}
+.layout {
+    flex:1;
+    display:grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap:0.5rem;
+    padding:0.5rem;
+}
+.sidebar {
+    background:var(--color-panel);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:0.5rem;
+    overflow:auto;
+}
+.left, .right { max-height:calc(100vh - 120px); }
+.center { display:flex; flex-direction:column; gap:0.5rem; }
+.block-palette .block {
+    padding:0.4rem;
+    margin:0.2rem 0;
+    border-radius:var(--radius);
+    cursor:grab;
+    user-select:none;
+}
+.block.motion {background:var(--color-block-motion);}
+.block.control {background:var(--color-block-control);}
+.block input.param {
+    width:3rem;
+    margin:0 0.2rem;
+}
+.script-area {
+    flex:1;
+    border:2px dashed #ccc;
+    min-height:150px;
+    padding:0.5rem;
+    border-radius:var(--radius);
+}
+.script-area .block {cursor:default;}
+.stage {
+    position:relative;
+    background:#ddd;
+    width:100%;
+    padding-top:75%; /* 4:3 aspect ratio */
+    border-radius:var(--radius);
+    overflow:hidden;
+}
+.stage img {position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+.stage-sprites {position:absolute; inset:0;}
+.sprite {
+    position:absolute;
+    width:80px;
+    height:80px;
+    cursor:grab;
+    user-select:none;
+    transform-origin:center;
+}
+footer {
+    text-align:center;
+    padding:0.5rem;
+    background:#e0e0e0;
+    font-size:0.9rem;
+}
+@media (max-width:800px) {
+    .layout {grid-template-columns:1fr;}
+    .left, .right {max-height:none;}
+}
